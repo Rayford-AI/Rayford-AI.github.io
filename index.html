@@ -10,7 +10,7 @@
   <meta property="og:title" content="Rayford AI Lab">
   <meta property="og:description" content="Geospatial AI for disaster resilience. Live demos, papers and open code.">
   <meta property="og:image" content="https://rayford-ai.com/assets/brand/og-image.png">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#fcfbf8">
   <link rel="canonical" href="https://rayford-ai.com">
   <link rel="icon" href="assets/brand/lab-mark.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/brand/official/rayford-logo-github.png">
@@ -20,20 +20,36 @@
   <script defer data-domain="rayford-ai.com" src="https://plausible.io/js/script.js"></script>
   <script>
     try { if (localStorage.getItem('rayford-language') === 'zh') document.documentElement.classList.add('zh'); } catch (e) {}
+    document.documentElement.classList.add('js');
   </script>
   <style>
+    /* Hallmark · checked: 2026-12-03 · genre: editorial (inferred: a research lab's showcase)
+     * floor: fixed eyebrows, the accented italic word, tracked capitals, glued arrows, dot meta, status dots, transition-all, colour literals, hidden-at-rest reveal, overflow hidden · structural: printed (58, 59, 42)
+     * built: the project · redesign: polish · v2.0.0 */
+    /* Hallmark · dropped mailto:contact@rayford-ai.com · the lab's public contact is now the owner's address, yyf990925@gmail.com */
+    /* Hallmark · reworded "Research you can open, run and read." to "Projects", "Published, with code to match." to "Publications", "The people behind the work." to "People", "Every place, ready and recoverable." to "Work with us" · 54 and 38iii named the eyebrow-plus-slogan heads */
+    /* Hallmark · dropped #hud-event · the corner caption repeated the hurricane name the map already labels; the script now checks for it */
+    /* Hallmark · reworded "RAY · Resilience Assistant for You" to "RAY: Resilience Assistant for You", "RAY · Ray Resilience" to "Ray Resilience", "One coast, before and after Milton." to "One coast before and after Hurricane Milton" · 63 named the dot-joined heads and 38iii the accented words */
+    /* Hallmark · dismissed 19 · the remaining en dashes are APA page ranges in the citations (pp. 81–84), which the citation style requires */
     :root {
-      --bg: #ffffff;
-      --bg2: #f6f5f1;
-      --card: #ffffff;
+      --bg: #fcfbf8;
+      --bg2: #f4f2ec;
+      --surface: #fffefb;
       --line: rgba(20, 18, 16, .09);
       --line-hi: rgba(20, 18, 16, .18);
       --text: #161412;
-      --muted: #5d5853;
-      --dim: #8d8780;
+      --on-dark: #fcfbf8;
+      --muted: #55504b;
+      --dim: #6b655f;
       --accent: #9a1f1f;
-      --accent-soft: rgba(154, 31, 31, .07);
-      --green: #1f7a46;
+      --green: #1f6e40;
+      --green-line: rgba(31, 110, 64, .35);
+      --scrim: rgba(252, 251, 248, .94);
+      --scrim-soft: rgba(252, 251, 248, .4);
+      --nav-bg: rgba(252, 251, 248, .97);
+      --shadow-lg: 0 30px 70px -20px rgba(30, 20, 10, .22);
+      --shadow-knob: 0 6px 20px rgba(0, 0, 0, .22);
+      --knob-ring: rgba(0, 0, 0, .12);
       --display: 'Newsreader', 'Noto Serif SC', Georgia, serif;
       --sans: 'Geist', 'Noto Sans SC', system-ui, sans-serif;
       --mono: 'Geist Mono', ui-monospace, monospace;
@@ -42,211 +58,204 @@
       --ease: cubic-bezier(.2, .8, .2, 1);
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; overflow-x: clip; }
     body {
       background: var(--bg);
       color: var(--text);
       font-family: var(--sans);
       font-size: 16px;
       line-height: 1.6;
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
+      caret-color: var(--accent);
     }
     html.zh body { line-height: 1.75; }
     html:not(.zh) .zh, html.zh .en { display: none !important; }
     a { color: inherit; text-decoration: none; }
     img, video { display: block; max-width: 100%; }
-    ::selection { background: var(--text); color: #fff; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    p { text-wrap: pretty; }
+    ::selection { background: var(--text); color: var(--on-dark); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; transition: none; }
 
     .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); position: relative; z-index: 1; }
-    .eyebrow {
-      font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
-      color: var(--dim); display: inline-flex; align-items: center; gap: 10px;
-    }
-    .eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-    h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--text); letter-spacing: -.015em; }
+    h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--text); letter-spacing: -.015em; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
     html.zh h1, html.zh h2, html.zh h3 { letter-spacing: 0; font-weight: 500; }
-    h2 { font-size: clamp(2rem, 4.2vw, 3.3rem); line-height: 1.08; margin: 16px 0 18px; }
-    h2 em, h1 em { font-style: italic; color: var(--accent); }
-    html.zh h2 em, html.zh h1 em { font-style: normal; }
+    h2 { font-size: clamp(2rem, 4.2vw, 3.3rem); line-height: 1.08; margin: 0 0 20px; }
     .lede { color: var(--muted); max-width: 640px; font-size: 1.06rem; }
     section { position: relative; padding: clamp(80px, 10vw, 128px) 0; }
     section + section { border-top: 1px solid var(--line); }
+    #projects h2, #publications h2, #people h2 { padding-top: 48px; }
 
     /* header */
     .nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 50;
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      padding: 14px var(--gutter); transition: background .3s, border-color .3s;
+      padding: 14px var(--gutter); transition: background-color .3s, border-color .3s;
       border-bottom: 1px solid transparent;
     }
-    .nav.scrolled { background: rgba(255,255,255,.86); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); border-color: var(--line); }
+    .nav.scrolled { background: var(--nav-bg); border-color: var(--line); }
     .brand { display: flex; align-items: center; gap: 10px; font-family: var(--sans); font-size: 1rem; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
     .brand img { width: 28px; height: 28px; }
     .brand i { font-style: normal; font-weight: 400; color: var(--muted); }
     .nav-links { display: flex; align-items: center; gap: 28px; font-size: .9rem; color: var(--muted); }
-    .nav-links a { transition: color .2s; }
+    .nav-links a { transition: color .2s; white-space: nowrap; }
     .nav-links a:hover { color: var(--text); }
     .lang {
-      font-family: var(--mono); font-size: .74rem; border: 1px solid var(--line-hi); border-radius: 999px;
-      padding: 5px 12px; color: var(--text); background: transparent; cursor: pointer; transition: all .2s;
+      font-family: var(--sans); font-size: .8rem; border: 1px solid var(--line-hi); border-radius: 999px; white-space: nowrap;
+      padding: 6px 12px; color: var(--text); background: transparent; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s;
     }
-    .lang:hover { background: var(--text); color: #fff; border-color: var(--text); }
+    .lang:hover { background: var(--text); color: var(--on-dark); border-color: var(--text); }
+    .lang:active { transform: scale(.97); }
     @media (max-width: 820px) { .nav-links a:not(.keep) { display: none; } .nav-links { gap: 14px; } }
 
     /* hero */
-    .hero { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 120px 0 80px; overflow: hidden; }
+    .hero { min-height: 100svh; display: flex; align-items: center; padding: 120px 0 80px; overflow: hidden; }
     #map { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
     .hero::after {
       content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-      background: radial-gradient(ellipse 50% 60% at 16% 55%, rgba(255,255,255,.94), rgba(255,255,255,.4) 70%, transparent),
+      background: radial-gradient(ellipse 50% 60% at 16% 55%, var(--scrim), var(--scrim-soft) 70%, transparent),
                   linear-gradient(to bottom, transparent 75%, var(--bg));
     }
     .hero .wrap { z-index: 2; }
-    .hero h1 { font-size: clamp(2.9rem, 8vw, 6.8rem); line-height: .98; margin: 24px 0 28px; max-width: 900px; letter-spacing: -.03em; }
+    .hero h1 { font-size: clamp(2.9rem, 8vw, 6.8rem); line-height: .98; margin: 0 0 28px; max-width: 900px; letter-spacing: -.03em; }
     html.zh .hero h1 { line-height: 1.15; letter-spacing: 0; }
     .hero .lede { font-size: clamp(1.05rem, 1.5vw, 1.22rem); max-width: 580px; }
     .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
     .btn {
-      display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 999px;
-      font-weight: 500; font-size: .94rem; transition: transform .2s, background .2s, border-color .2s, color .2s;
+      display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 22px; border-radius: 999px;
+      font-weight: 500; font-size: .94rem; transition: transform .2s, background-color .2s, border-color .2s, color .2s;
     }
-    .btn-primary { background: var(--text); color: #fff; }
+    .btn:active { transform: translateY(0) scale(.98); }
+    .btn-primary { background: var(--text); color: var(--on-dark); }
     .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
-    .btn-ghost { border: 1px solid var(--line-hi); color: var(--text); background: #fff; }
-    .btn-ghost:hover { border-color: var(--text); }
+    .btn-ghost { border: 1px solid var(--line-hi); color: var(--text); background: transparent; }
+    .btn-ghost:hover { border-color: var(--text); transform: translateY(-1px); }
     .stats { display: flex; flex-wrap: wrap; gap: clamp(28px, 5vw, 64px); margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--line); max-width: 560px; }
-    .stat b { display: block; font-family: var(--display); font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 400; line-height: 1; margin-bottom: 6px; }
-    .stat span { font-family: var(--mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+    .stat b { display: block; font-family: var(--display); font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 400; line-height: 1; margin-bottom: 8px; font-variant-numeric: tabular-nums lining-nums; }
+    .stat span { font-size: .86rem; color: var(--dim); font-variant-numeric: tabular-nums; }
     .hud {
-      position: absolute; right: var(--gutter); bottom: 40px; z-index: 2; font-family: var(--mono); font-size: .68rem;
-      color: var(--dim); text-align: right; line-height: 1.8; letter-spacing: .08em;
+      position: absolute; right: var(--gutter); bottom: 40px; z-index: 2; font-family: var(--mono); font-size: .76rem;
+      color: var(--dim); text-align: right; line-height: 1.8;
     }
     .hud b { color: var(--accent); font-weight: 500; }
     @media (max-width: 820px) { .hud { display: none; } #map { opacity: .5; } }
 
-    /* marquee */
-    .marquee { border-block: 1px solid var(--line); overflow: hidden; padding: 20px 0; background: var(--bg2); position: relative; z-index: 1; }
-    .marquee-track { display: flex; gap: 56px; width: max-content; animation: scroll 50s linear infinite; }
-    .marquee-track span { font-family: var(--display); font-size: 1.2rem; color: var(--muted); white-space: nowrap; display: flex; align-items: center; gap: 56px; }
-    .marquee-track span::after { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--dim); }
-    @keyframes scroll { to { transform: translateX(-50%); } }
-    .marquee + section { border-top: 0; }
+    /* venues */
+    .venues { border-block: 1px solid var(--line); padding: 22px 0; background: var(--bg2); position: relative; z-index: 1; }
+    .venues ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+    .venues li { font-family: var(--display); font-size: 1rem; color: var(--muted); white-space: nowrap; }
+    @media (max-width: 820px) { .venues ul { justify-content: flex-start; gap: 6px 20px; } }
+    .venues + section { border-top: 0; }
 
     /* featured */
-    .feature { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+    .feature { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
     .screen {
-      position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-hi);
-      box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 30px 70px -20px rgba(30,20,10,.25);
-      background: #f1efea; aspect-ratio: 16 / 10;
+      position: relative; border-radius: 14px; overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      background: var(--bg2); aspect-ratio: 16 / 10;
     }
     .screen video { width: 100%; height: 100%; object-fit: cover; }
     .screen .bar { display: none; }
-    .live { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: .7rem; letter-spacing: .12em; color: var(--green); text-transform: uppercase; }
-    .live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #2fb36a; animation: ping 1.8s infinite; }
-    @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(47,179,106,.5); } 70% { box-shadow: 0 0 0 9px rgba(47,179,106,0); } 100% { box-shadow: 0 0 0 0 rgba(47,179,106,0); } }
-    .feature h3 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); line-height: 1.1; margin: 14px 0 8px; }
-    .feature .venue { font-family: var(--mono); font-size: .76rem; color: var(--accent); margin-bottom: 18px; }
+    .feature h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); line-height: 1.1; margin: 0 0 8px; }
+    .feature .venue { font-size: .86rem; color: var(--dim); margin-bottom: 20px; }
     .feature p { color: var(--muted); margin-bottom: 14px; }
     .checks { list-style: none; margin: 18px 0 28px; display: grid; gap: 0; border-top: 1px solid var(--line); }
-    .checks li { display: flex; gap: 14px; font-size: .96rem; padding: 11px 0; border-bottom: 1px solid var(--line); }
-    .checks li::before { content: '→'; color: var(--accent); font-family: var(--mono); }
-    @media (max-width: 900px) { .feature { grid-template-columns: 1fr; } }
+    .checks li { font-size: .96rem; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    @media (max-width: 900px) { .feature { grid-template-columns: minmax(0, 1fr); } }
 
     /* before / after */
-    .ba-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+    .ba-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
     .ba {
-      position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-hi);
+      position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden;
       cursor: ew-resize; user-select: none; -webkit-user-select: none; touch-action: pan-y;
-      box-shadow: 0 30px 70px -20px rgba(30,20,10,.25);
+      box-shadow: var(--shadow-lg);
     }
     .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
     .ba .after { clip-path: inset(0 0 0 var(--pos, 50%)); }
-    .ba .handle { position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 2px; background: #fff; transform: translateX(-1px); box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
+    .ba .handle { position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 2px; background: var(--on-dark); transform: translateX(-1px); box-shadow: 0 0 0 1px var(--knob-ring); }
     .ba .handle::after {
       content: '⟷'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
       width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
-      background: #fff; color: var(--text); font-size: 1.05rem; box-shadow: 0 6px 20px rgba(0,0,0,.25);
+      background: var(--on-dark); color: var(--text); font-size: 1.05rem; box-shadow: var(--shadow-knob);
     }
-    .ba .lbl { position: absolute; top: 14px; font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,.92); color: var(--text); }
+    .ba .lbl { position: absolute; top: 14px; font-size: .8rem; font-variant-numeric: tabular-nums; padding: 5px 11px; border-radius: 999px; background: var(--scrim); color: var(--text); }
     .ba .lbl.l { left: 14px; } .ba .lbl.r { right: 14px; color: var(--accent); }
-    .credit { font-family: var(--mono); font-size: .68rem; color: var(--dim); margin-top: 12px; }
-    @media (max-width: 900px) { .ba-grid { grid-template-columns: 1fr; } }
+    .credit { font-size: .8rem; color: var(--dim); margin-top: 12px; }
+    @media (max-width: 900px) { .ba-grid { grid-template-columns: minmax(0, 1fr); } }
 
     /* projects */
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 40px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 40px; }
     .chip {
-      font: 500 .85rem var(--sans); color: var(--muted); background: #fff; cursor: pointer;
-      border: 1px solid var(--line-hi); border-radius: 999px; padding: 7px 15px; transition: all .2s;
+      font: 500 .86rem var(--sans); color: var(--muted); background: var(--surface); cursor: pointer; white-space: nowrap; min-height: 44px;
+      border: 1px solid var(--line-hi); border-radius: 999px; padding: 8px 16px; transition: background-color .2s, color .2s, border-color .2s;
     }
     .chip:hover { color: var(--text); border-color: var(--text); }
-    .chip.on { background: var(--text); color: #fff; border-color: var(--text); }
+    .chip:active { transform: scale(.97); }
+    .chip:disabled, .btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+    .chip.on { background: var(--text); color: var(--on-dark); border-color: var(--text); }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 44px 28px; }
     .card { position: relative; display: flex; flex-direction: column; transition: opacity .9s var(--ease), transform .9s var(--ease); }
     .card.hide { display: none; }
     .thumb { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg2); border-radius: 12px; border: 1px solid var(--line); }
     .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
-    .thumb.contain img { object-fit: contain; background: #fff; padding: 6px; }
-    .card:hover .thumb img { transform: scale(1.04); }
-    .badge { position: absolute; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; padding: 5px 9px; border-radius: 999px; background: rgba(255,255,255,.94); color: var(--green); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
-    .badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #2fb36a; }
+    .thumb.contain img { object-fit: contain; background: var(--surface); padding: 6px; }
+    .card:hover .thumb img { transform: scale(1.025); }
+    .badge { position: absolute; top: 12px; left: 12px; font-size: .76rem; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: var(--scrim); color: var(--green); }
     .badge.award { left: auto; right: 12px; color: var(--accent); }
-    .badge.award::before { background: var(--accent); }
-    .glyph { display: grid; place-items: center; height: 100%; font-family: var(--display); font-style: italic; font-size: 2.8rem; color: var(--text);
-      background: radial-gradient(circle at 25% 30%, rgba(154,31,31,.10), transparent 55%), radial-gradient(circle at 80% 80%, rgba(242,179,61,.16), transparent 50%), var(--bg2); }
     .body { padding: 18px 2px 0; display: flex; flex-direction: column; flex: 1; }
-    .tag { font-family: var(--mono); font-size: .7rem; color: var(--dim); letter-spacing: .04em; margin-bottom: 8px; }
-    .card h3 { font-size: 1.4rem; line-height: 1.2; margin-bottom: 8px; }
+    .tag { font-size: .8rem; color: var(--dim); margin-bottom: 8px; }
+    .card h3 { font-size: 1.4rem; line-height: 1.2; margin-bottom: 4px; transition: color .2s; }
     .card:hover h3 { color: var(--accent); }
     .card p { color: var(--muted); font-size: .93rem; flex: 1; }
     .links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
-    .links a { font-family: var(--mono); font-size: .72rem; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line-hi); color: var(--text); transition: all .2s; white-space: nowrap; }
-    .links a:hover { background: var(--text); color: #fff; border-color: var(--text); }
-    .links a.demo { border-color: rgba(31,122,70,.35); color: var(--green); }
-    .links a.demo:hover { background: var(--green); color: #fff; border-color: var(--green); }
+    .links a { font-size: .8rem; font-weight: 500; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line-hi); color: var(--text); transition: background-color .2s, color .2s, border-color .2s; white-space: nowrap; }
+    .links a:hover { background: var(--text); color: var(--on-dark); border-color: var(--text); }
+    .links a:active { transform: scale(.97); }
+    .links a.demo { border-color: var(--green-line); color: var(--green); }
+    .links a.demo:hover { background: var(--green); color: var(--on-dark); border-color: var(--green); }
 
     /* publications */
     .pubs { list-style: none; margin-top: 40px; border-top: 1px solid var(--text); }
-    .pubs li { display: grid; grid-template-columns: 90px 1fr auto; gap: 20px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); transition: background .25s, opacity .9s, transform .9s; }
+    .pubs li { display: grid; grid-template-columns: 90px minmax(0, 1fr) auto; gap: 20px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); transition: background-color .25s, opacity .9s, transform .9s; }
     .pubs li:hover { background: var(--bg2); }
-    .pubs .yr { font-family: var(--mono); color: var(--dim); font-size: .82rem; padding-left: 4px; }
+    .pubs .yr { color: var(--dim); font-size: .9rem; padding-left: 4px; font-variant-numeric: tabular-nums; }
     .pubs .t { font-family: var(--display); font-size: 1.16rem; line-height: 1.35; }
     .pubs .v { display: block; font-family: var(--sans); font-size: .86rem; color: var(--muted); margin-top: 4px; }
     .pubs .au { display: block; font-family: var(--sans); font-size: .84rem; color: var(--muted); margin-bottom: 4px; }
     .pubs .au .me { color: var(--text); font-weight: 600; }
     .pubs .v i { font-style: italic; }
     .pubs .v .award { color: var(--accent); font-weight: 600; margin-left: 4px; white-space: nowrap; }
-    .pubs .doi { display: inline-block; margin-top: 6px; font-family: var(--mono); font-size: .76rem; color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; word-break: break-all; }
+    .pubs .doi { display: inline-block; margin-top: 6px; font-family: var(--mono); font-size: .78rem; color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; word-break: break-all; }
     .pubs .doi:hover { border-bottom-color: var(--accent); }
     .pubs .links { margin: 0; flex-wrap: nowrap; padding-right: 4px; }
-    @media (max-width: 700px) { .pubs li { grid-template-columns: 1fr; gap: 8px; } .pubs .links { flex-wrap: wrap; } }
+    @media (max-width: 700px) { .pubs li { grid-template-columns: minmax(0, 1fr); gap: 8px; } .pubs .links { flex-wrap: wrap; } }
 
     /* people */
     .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 28px; margin-top: 40px; }
     .person .ph { aspect-ratio: 1; width: min(100%, 200px); border-radius: 50%; overflow: hidden; margin-bottom: 18px; background: var(--bg2); }
-    .person .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
-    .person:hover .ph img { transform: scale(1.04); }
-    .person h3 { font-size: 1.3rem; }
+    .person .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+    .person:hover .ph img { transform: scale(1.025); }
+    .person h3 { font-size: 1.3rem; transition: color .2s; }
     .person:hover h3 { color: var(--accent); }
-    .person .role { font-family: var(--mono); font-size: .7rem; color: var(--dim); letter-spacing: .08em; margin: 6px 0 8px; }
+    .person .role { font-size: .86rem; color: var(--dim); margin: 4px 0 8px; }
     .person p { color: var(--muted); font-size: .9rem; }
 
     /* closing + footer */
-    .closing { text-align: center; padding: clamp(90px, 12vw, 150px) 0; background: var(--bg2); }
-    .closing h2 { font-size: clamp(2.4rem, 6vw, 4.6rem); max-width: 900px; margin: 18px auto 28px; letter-spacing: -.025em; }
-    .closing .cta { justify-content: center; }
+    .closing { padding: clamp(90px, 12vw, 150px) 0; background: var(--bg2); }
+    .closing h2 { font-size: clamp(2.4rem, 6vw, 4.6rem); max-width: 900px; margin: 0 0 24px; letter-spacing: -.025em; }
     footer { border-top: 1px solid var(--line); padding: 32px 0 44px; color: var(--dim); font-size: .85rem; position: relative; z-index: 1; }
     footer .wrap { display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; align-items: center; }
     footer nav { display: flex; flex-wrap: wrap; gap: 22px; }
+    footer a { transition: color .2s; }
     footer a:hover { color: var(--text); }
 
-    /* reveal */
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
-    .reveal.in { opacity: 1; transform: none; }
+    /* reveal: visible by default, hidden only once the script has run */
+    html.js .reveal { opacity: 0; transform: translateY(20px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+    html.js .reveal.in { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-      .reveal { opacity: 1; transform: none; }
+      html.js .reveal { opacity: 1; transform: none; }
+      .btn:hover { transform: none; }
     }
   </style>
 </head>
@@ -261,7 +270,7 @@
       <a href="#projects"><span class="en">Projects</span><span class="zh">项目</span></a>
       <a href="#publications"><span class="en">Publications</span><span class="zh">论文</span></a>
       <a href="#people"><span class="en">People</span><span class="zh">成员</span></a>
-      <a class="keep" href="https://github.com/Rayford-AI" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="keep" href="https://github.com/Rayford-AI" target="_blank" rel="noopener">GitHub</a>
       <button class="lang" id="lang" type="button" aria-label="Switch language / 切换语言"><span class="en">中文</span><span class="zh">EN</span></button>
     </nav>
   </header>
@@ -270,37 +279,40 @@
     <section class="hero">
       <canvas id="map" aria-hidden="true"></canvas>
       <div class="wrap">
-        <div class="eyebrow reveal"><span class="en">Geospatial AI · Disaster Resilience</span><span class="zh">地理空间 AI · 灾害韧性</span></div>
         <h1 class="reveal">
-          <span class="en">Seeing disasters<br>from <em>every view.</em></span>
-          <span class="zh">从<em>每一个视角</em><br>看见灾害。</span>
+          <span class="en">Seeing disasters<br>from every view.</span>
+          <span class="zh">从每一个视角<br>看见灾害。</span>
         </h1>
         <p class="lede reveal">
           <span class="en">We build geospatial AI that reads satellite, street-view and drone imagery, explains what it sees, and shows the evidence behind every number. Every project here comes with a live demo, a paper, or open code.</span>
           <span class="zh">我们研究能读懂卫星、街景与无人机影像的地理空间 AI：说清它看到了什么，并给出每一个数字背后的证据。这里的每个项目都附有在线演示、论文或开源代码。</span>
         </p>
         <div class="cta reveal">
-          <a class="btn btn-primary" href="#projects"><span class="en">Explore projects</span><span class="zh">浏览项目</span> →</a>
-          <a class="btn btn-ghost" href="https://github.com/Rayford-AI" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn btn-primary" href="#projects"><span class="en">Explore projects</span><span class="zh">浏览项目</span></a>
+          <a class="btn btn-ghost" href="https://github.com/Rayford-AI" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="stats reveal">
-          <div class="stat"><b data-count="projects">0</b><span class="en">Projects</span><span class="zh">项目</span></div>
-          <div class="stat"><b data-count="demos">0</b><span class="en">Live demos</span><span class="zh">在线演示</span></div>
-          <div class="stat"><b data-count="pubs">0</b><span class="en">Publications</span><span class="zh">论文与著作</span></div>
+          <div class="stat"><b data-count="projects">19</b><span class="en">Projects</span><span class="zh">项目</span></div>
+          <div class="stat"><b data-count="demos">9</b><span class="en">Live demos</span><span class="zh">在线演示</span></div>
+          <div class="stat"><b data-count="pubs">11</b><span class="en">Publications</span><span class="zh">论文与著作</span></div>
         </div>
       </div>
       <div class="hud" aria-hidden="true">
-        <div>SCAN · <b id="hud-event">HURRICANE MILTON 2024</b></div>
         <div id="hud-coord">27.77°N 82.75°W</div>
-        <div>VIEWS · SATELLITE / STREET / DRONE</div>
+        <div>Satellite, street and drone views</div>
       </div>
     </section>
 
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>GeoSearch ’26</span><span>SC26 Posters</span><span>IGARSS 2026</span><span>Computers, Environment and Urban Systems</span><span>ICC 2025 · Best Student Paper</span><span>CRC Press</span><span>Esri Press</span><span>Applied Sciences</span>
-        <span>GeoSearch ’26</span><span>SC26 Posters</span><span>IGARSS 2026</span><span>Computers, Environment and Urban Systems</span><span>ICC 2025 · Best Student Paper</span><span>CRC Press</span><span>Esri Press</span><span>Applied Sciences</span>
-      </div>
+    <div class="venues">
+      <ul class="wrap" aria-label="Venues">
+        <li>GeoSearch ’26</li>
+        <li>SC26</li>
+        <li>IGARSS 2026</li>
+        <li>Computers, Environment and Urban Systems</li>
+        <li>ICC 2025 Best Student Paper</li>
+        <li>CRC Press</li>
+        <li>Esri Press</li>
+      </ul>
     </div>
 
     <section id="featured">
@@ -310,9 +322,8 @@
           <div class="bar"><i></i><i></i><i></i></div>
         </div>
         <div class="reveal">
-          <div class="live"><span class="en">Featured · live demo</span><span class="zh">重点项目 · 在线演示</span></div>
-          <h3>RAY · Resilience Assistant for You</h3>
-          <div class="venue">Ongoing · manuscript in preparation</div>
+          <h2>RAY: Resilience Assistant for You</h2>
+          <div class="venue"><span class="en">Ongoing work, manuscript in preparation</span><span class="zh">研究进行中，论文撰写中</span></div>
           <p class="en">A harness for GeoAI agents in disaster intelligence. Ask about any place, and RAY answers with maps, numbers and the sources behind them, for residents, planners and analysts.</p>
           <p class="zh">面向灾害情报的 GeoAI 智能体框架。问任何一个地方，RAY 都会用地图、数字和背后的数据来源回答，服务居民、规划者和分析师。</p>
           <ul class="checks">
@@ -321,7 +332,7 @@
             <li><span class="en">Any run replays without the model</span><span class="zh">任何一次运行都能脱离模型重放</span></li>
           </ul>
           <div class="cta" style="margin-top:0">
-            <a class="btn btn-primary" href="https://rayford295.github.io/ray-resilience/" target="_blank" rel="noopener"><span class="en">Open the demo</span><span class="zh">打开演示</span> ↗</a>
+            <a class="btn btn-primary" href="https://rayford295.github.io/ray-resilience/" target="_blank" rel="noopener"><span class="en">Open the demo</span><span class="zh">打开演示</span></a>
             <a class="btn btn-ghost" href="https://github.com/Rayford-AI/ray-resilience" target="_blank" rel="noopener"><span class="en">Code</span><span class="zh">代码</span></a>
           </div>
         </div>
@@ -331,8 +342,7 @@
     <section style="padding-top:0">
       <div class="wrap ba-grid">
         <div class="reveal">
-          <div class="eyebrow"><span class="en">Drag to compare</span><span class="zh">拖动对比</span></div>
-          <h2><span class="en">One coast, <em>before and after</em> Milton.</span><span class="zh">同一段海岸，<em>飓风米尔顿</em>前后。</span></h2>
+          <h2><span class="en">One coast before and after Hurricane Milton</span><span class="zh">飓风米尔顿前后的同一段海岸</span></h2>
           <p class="lede">
             <span class="en">Treasure Island, Florida, seen from orbit in November 2023 and again on 10 October 2024, the day after Hurricane Milton made landfall. Our models combine pairs like this with the view from the street to estimate damage, debris and recovery building by building.</span>
             <span class="zh">佛罗里达州 Treasure Island，2023 年 11 月与 2024 年 10 月 10 日（飓风米尔顿登陆次日）的卫星影像。我们的模型把这样的影像对和街景结合起来，逐栋估算损毁、废墟量与恢复情况。</span>
@@ -343,18 +353,17 @@
             <img src="assets/projects/milton-pre.webp" alt="Treasure Island, Florida, before Hurricane Milton" loading="lazy">
             <img class="after" src="assets/projects/milton-post.webp" alt="Treasure Island, Florida, after Hurricane Milton" loading="lazy">
             <div class="handle"></div>
-            <span class="lbl l"><span class="en">BEFORE · 2023-11-04</span><span class="zh">灾前 · 2023-11-04</span></span>
-            <span class="lbl r"><span class="en">AFTER · 2024-10-10</span><span class="zh">灾后 · 2024-10-10</span></span>
+            <span class="lbl l"><span class="en">Before, 4 Nov 2023</span><span class="zh">灾前 2023-11-04</span></span>
+            <span class="lbl r"><span class="en">After, 10 Oct 2024</span><span class="zh">灾后 2024-10-10</span></span>
           </div>
-          <div class="credit">Imagery: Maxar Open Data Program (CC BY-NC 4.0), via debris-estimate.</div>
+          <div class="credit"><span class="en">Drag to compare.</span><span class="zh">拖动滑块对比。</span> Imagery: Maxar Open Data Program (CC BY-NC 4.0), via debris-estimate.</div>
         </div>
       </div>
     </section>
 
     <section id="projects" style="padding-top:0">
       <div class="wrap">
-        <div class="eyebrow reveal"><span class="en">Projects</span><span class="zh">项目</span></div>
-        <h2 class="reveal"><span class="en">Research you can <em>open, run and read.</em></span><span class="zh">可以<em>打开、运行、细读</em>的研究。</span></h2>
+        <h2 class="reveal"><span class="en">Projects</span><span class="zh">项目</span></h2>
         <div class="filters reveal" role="group" aria-label="Filter projects">
           <button class="chip on" data-f="all" aria-pressed="true"><span class="en">All</span><span class="zh">全部</span></button>
           <button class="chip" data-f="demo" aria-pressed="false"><span class="en">Live demos</span><span class="zh">在线演示</span></button>
@@ -368,133 +377,133 @@
         <div class="grid" id="grid">
           <article class="card reveal" data-t="agents demo">
             <a class="thumb" href="https://rayford295.github.io/ray-resilience/" target="_blank" rel="noopener"><img src="assets/projects/ray-resilience.webp" alt="RAY web app" loading="lazy"><span class="badge">Live demo</span></a>
-            <div class="body"><div class="tag">Ongoing</div><h3>RAY · Ray Resilience</h3>
+            <div class="body"><h3>Ray Resilience</h3><div class="tag">Ongoing</div>
               <p><span class="en">An accountable GeoAI agent for place-based disaster intelligence, as a WebGIS and phone app.</span><span class="zh">可问责的 GeoAI 智能体，提供面向具体地点的灾害情报，网页与手机端皆可用。</span></p>
-              <div class="links"><a class="demo" href="https://rayford295.github.io/ray-resilience/" target="_blank" rel="noopener">Demo ↗</a><a href="https://github.com/Rayford-AI/ray-resilience" target="_blank" rel="noopener">Code</a></div></div>
+              <div class="links"><a class="demo" href="https://rayford295.github.io/ray-resilience/" target="_blank" rel="noopener">Demo</a><a href="https://github.com/Rayford-AI/ray-resilience" target="_blank" rel="noopener">Code</a></div></div>
           </article>
 
           <article class="card reveal" data-t="assess demo">
             <a class="thumb" href="https://rayford295.github.io/CrossViewGate/" target="_blank" rel="noopener"><img src="assets/projects/crossviewgate.webp" alt="CrossViewGate conflict cases" loading="lazy"><span class="badge">Live demo</span></a>
-            <div class="body"><div class="tag">GeoSearch ’26 · ACM SIGSPATIAL</div><h3>CrossViewGate</h3>
+            <div class="body"><h3>CrossViewGate</h3><div class="tag">GeoSearch ’26, ACM SIGSPATIAL</div>
               <p><span class="en">When satellite and street views disagree: a visibility-aware gate that trusts the view that actually sees the damage.</span><span class="zh">当卫星和街景意见不一时，用可见性感知的门控去信任真正看见损毁的那个视角。</span></p>
-              <div class="links"><a class="demo" href="https://rayford295.github.io/CrossViewGate/" target="_blank" rel="noopener">Demo ↗</a><a href="https://dl.acm.org/doi/10.1145/3849732.3857333" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Rayford-AI/CrossViewGate" target="_blank" rel="noopener">Code</a></div></div>
+              <div class="links"><a class="demo" href="https://rayford295.github.io/CrossViewGate/" target="_blank" rel="noopener">Demo</a><a href="https://dl.acm.org/doi/10.1145/3849732.3857333" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Rayford-AI/CrossViewGate" target="_blank" rel="noopener">Code</a></div></div>
           </article>
 
           <article class="card reveal" data-t="assess gen demo">
             <a class="thumb" href="https://rayford295.github.io/PrepStreet/" target="_blank" rel="noopener"><img src="assets/projects/prepstreet.webp" alt="PrepStreet generated street views" loading="lazy"><span class="badge">Live demo</span></a>
-            <div class="body"><div class="tag">arXiv 2026</div><h3>PrepStreet</h3>
+            <div class="body"><h3>PrepStreet</h3><div class="tag">arXiv 2026</div>
               <p><span class="en">Seeing hurricane damage before it happens: predict street-level severity from forecasts, then generate the post-storm street.</span><span class="zh">在飓风来临前看见损毁：根据预报预测街道级损毁程度，并生成风暴过后的街景。</span></p>
-              <div class="links"><a class="demo" href="https://rayford295.github.io/PrepStreet/" target="_blank" rel="noopener">Demo ↗</a><a href="https://arxiv.org/abs/2612.00626" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Rayford-AI/PrepStreet" target="_blank" rel="noopener">Code</a></div></div>
+              <div class="links"><a class="demo" href="https://rayford295.github.io/PrepStreet/" target="_blank" rel="noopener">Demo</a><a href="https://arxiv.org/abs/2612.00626" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Rayford-AI/PrepStreet" target="_blank" rel="noopener">Code</a></div></div>
           </article>
 
           <article class="card reveal" data-t="gen">
             <a class="thumb" href="https://arxiv.org/abs/2603.20697" target="_blank" rel="noopener"><img src="assets/research/satellite-to-street.png" alt="Satellite-to-street generation" loading="lazy"></a>
-            <div class="body"><div class="tag">IGARSS 2026</div><h3>Sat2Street-DisasterGen</h3>
+            <div class="body"><h3>Sat2Street-DisasterGen</h3><div class="tag">IGARSS 2026</div>
               <p><span class="en">Synthesizes post-disaster street views from satellite imagery, checked by people in a human evaluation study.</span><span class="zh">从卫星影像合成灾后街景，并通过人工评测检验真实感。</span></p>
               <div class="links"><a href="https://arxiv.org/abs/2603.20697" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Rayford-AI/Sat2Street-DisasterGen" target="_blank" rel="noopener">Code</a></div></div>
           </article>
 
           <article class="card reveal" data-t="agents assess">
             <a class="thumb" href="https://arxiv.org/abs/2606.21819" target="_blank" rel="noopener"><img src="assets/projects/rapid.webp" alt="RAPID multi-agent output" loading="lazy"></a>
-            <div class="body"><div class="tag">arXiv 2026</div><h3>RAPID</h3>
+            <div class="body"><h3>RAPID</h3><div class="tag">arXiv 2026</div>
               <p><span class="en">A reproducible multi-agent pipeline that explains damage calls from satellite and street-view imagery.</span><span class="zh">可复现的多智能体流程，结合卫星与街景影像给出可解释的损毁判断。</span></p>
               <div class="links"><a href="https://arxiv.org/abs/2606.21819" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Rayford-AI/RAPID" target="_blank" rel="noopener">Code</a></div></div>
           </article>
 
           <article class="card reveal" data-t="assess">
             <a class="thumb" href="https://arxiv.org/abs/2603.14837" target="_blank" rel="noopener"><img src="assets/research/damagearbiter.png" alt="DamageArbiter framework" loading="lazy"></a>
-            <div class="body"><div class="tag">arXiv 2026</div><h3>DamageArbiter</h3>
+            <div class="body"><h3>DamageArbiter</h3><div class="tag">arXiv 2026</div>
               <p><span class="en">Multimodal arbitration between models for disaster damage assessment from street-view imagery.</span><span class="zh">多模态仲裁框架，在多个模型之间裁决街景中的灾害损毁。</span></p>
               <div class="links"><a href="https://arxiv.org/abs/2603.14837" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Rayford-AI/DamageArbiter" target="_blank" rel="noopener">Code</a></div></div>
           </article>
 
           <article class="card reveal" data-t="assess">
             <a class="thumb" href="https://doi.org/10.1016/j.compenvurbsys.2025.102335" target="_blank" rel="noopener"><img src="assets/research/bi-temporal-streetview.png" alt="Bi-temporal street view" loading="lazy"></a>
-            <div class="body"><div class="tag">CEUS 2025</div><h3>Bi-Temporal StreetView</h3>
+            <div class="body"><h3>Bi-Temporal StreetView</h3><div class="tag">CEUS 2025</div>
               <p><span class="en">Hyperlocal damage assessment from street views taken before and after a disaster.</span><span class="zh">利用灾前灾后两期街景进行超本地化损毁评估。</span></p>
               <div class="links"><a href="https://doi.org/10.1016/j.compenvurbsys.2025.102335" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Rayford-AI/Bi-Temporal-StreetView" target="_blank" rel="noopener">Code</a></div></div>
           </article>
 
           <article class="card reveal" data-t="assess agents">
             <a class="thumb" href="https://doi.org/10.5194/ica-abs-10-310-2025" target="_blank" rel="noopener"><img src="assets/research/disastervlp.png" alt="DisasterVLP" loading="lazy"><span class="badge award">Best Student Paper</span></a>
-            <div class="body"><div class="tag">ICC 2025</div><h3>DisasterVLP</h3>
+            <div class="body"><h3>DisasterVLP</h3><div class="tag">ICC 2025</div>
               <p><span class="en">Visual-language models that read several kinds of damage from a single street scene.</span><span class="zh">用视觉语言模型从一张街景中读出多种维度的损毁。</span></p>
               <div class="links"><a href="https://doi.org/10.5194/ica-abs-10-310-2025" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Rayford-AI/DisasterVLP" target="_blank" rel="noopener">Code</a></div></div>
           </article>
 
           <article class="card reveal" data-t="gen demo">
             <a class="thumb contain" href="https://rayford295.github.io/GenAI4Dresilience/" target="_blank" rel="noopener"><img src="assets/projects/genai4d.webp" alt="GenAI for disaster resilience framework" loading="lazy"><span class="badge">Live demo</span></a>
-            <div class="body"><div class="tag">CRC Press · book chapter</div><h3>GenAI4Dresilience</h3>
+            <div class="body"><h3>GenAI4Dresilience</h3><div class="tag">Book chapter, CRC Press</div>
               <p><span class="en">A lifecycle framework for generative AI in disaster resilience, with a Hurricane Ian and Milton case study.</span><span class="zh">生成式 AI 用于灾害韧性的全周期框架，附飓风伊恩与米尔顿案例。</span></p>
-              <div class="links"><a class="demo" href="https://rayford295.github.io/GenAI4Dresilience/" target="_blank" rel="noopener">Demo ↗</a><a href="https://github.com/Rayford-AI/GenAI4Dresilience" target="_blank" rel="noopener">Code</a></div></div>
+              <div class="links"><a class="demo" href="https://rayford295.github.io/GenAI4Dresilience/" target="_blank" rel="noopener">Demo</a><a href="https://github.com/Rayford-AI/GenAI4Dresilience" target="_blank" rel="noopener">Code</a></div></div>
           </article>
 
           <article class="card reveal" data-t="map demo">
             <a class="thumb" href="https://rayford295.github.io/drone-compression-hpc/" target="_blank" rel="noopener"><img src="assets/projects/drone.webp" alt="Drone imagery reconstruction" loading="lazy"><span class="badge">Live demo</span></a>
-            <div class="body"><div class="tag">SC26 · Poster</div><h3>Drone Compression on HPC</h3>
+            <div class="body"><h3>Drone Compression on HPC</h3><div class="tag">SC26 poster</div>
               <p><span class="en">Diffusion compression and tiled reconstruction of full-resolution drone imagery on GPU supercomputers.</span><span class="zh">在 GPU 超算上对全分辨率无人机影像做扩散压缩与分块重建。</span></p>
-              <div class="links"><a class="demo" href="https://rayford295.github.io/drone-compression-hpc/" target="_blank" rel="noopener">Demo ↗</a><a href="https://github.com/Rayford-AI/drone-compression-hpc" target="_blank" rel="noopener">Code</a></div></div>
+              <div class="links"><a class="demo" href="https://rayford295.github.io/drone-compression-hpc/" target="_blank" rel="noopener">Demo</a><a href="https://github.com/Rayford-AI/drone-compression-hpc" target="_blank" rel="noopener">Code</a></div></div>
           </article>
 
           <article class="card reveal" data-t="map demo">
             <a class="thumb" href="https://rayford295.github.io/vgi-spatial-bias/" target="_blank" rel="noopener"><img src="assets/projects/vgi.webp" alt="Buildings detected from remote sensing" loading="lazy"><span class="badge">Live demo</span></a>
-            <div class="body"><div class="tag">I-GUIDE Summer School 2026</div><h3>VGI Spatial Bias</h3>
+            <div class="body"><h3>VGI Spatial Bias</h3><div class="tag">I-GUIDE Summer School 2026</div>
               <p><span class="en">Detecting and correcting gaps in OpenStreetMap with LiDAR and aerial imagery, across all 102 Illinois counties.</span><span class="zh">用激光雷达与航空影像发现并修正 OpenStreetMap 的空间偏差，覆盖伊利诺伊州全部 102 个县。</span></p>
-              <div class="links"><a class="demo" href="https://rayford295.github.io/vgi-spatial-bias/" target="_blank" rel="noopener">Demo ↗</a><a href="https://github.com/Rayford-AI/vgi-spatial-bias" target="_blank" rel="noopener">Code</a></div></div>
+              <div class="links"><a class="demo" href="https://rayford295.github.io/vgi-spatial-bias/" target="_blank" rel="noopener">Demo</a><a href="https://github.com/Rayford-AI/vgi-spatial-bias" target="_blank" rel="noopener">Code</a></div></div>
           </article>
 
           <article class="card reveal" data-t="assess map">
             <a class="thumb" href="https://github.com/Rayford-AI/debris-estimate" target="_blank" rel="noopener"><img src="assets/projects/debris.webp" alt="Post-storm imagery of Treasure Island" loading="lazy"></a>
-            <div class="body"><div class="tag">In progress</div><h3>Debris Estimate</h3>
+            <div class="body"><h3>Debris Estimate</h3><div class="tag">In progress</div>
               <p><span class="en">Estimating post-hurricane debris volume from AlphaEarth embeddings, imagery change and staged models.</span><span class="zh">结合 AlphaEarth 嵌入、影像变化与分阶段模型估算飓风后的废墟量。</span></p>
               <div class="links"><a href="https://github.com/Rayford-AI/debris-estimate" target="_blank" rel="noopener">Code</a></div></div>
           </article>
 
           <article class="card reveal" data-t="assess demo">
             <a class="thumb" href="demo/"><img src="assets/demo/ray-assess-demo-poster.png" alt="Ray Assess demo" loading="lazy"><span class="badge">Live demo</span></a>
-            <div class="body"><div class="tag">Interactive demo</div><h3>Ray Assess</h3>
+            <div class="body"><h3>Ray Assess</h3><div class="tag">Interactive demo</div>
               <p><span class="en">Parcel-level damage scores with evidence and confidence on a historical hurricane.</span><span class="zh">在一次历史飓风上展示地块级损毁评分，附证据与置信度。</span></p>
-              <div class="links"><a class="demo" href="demo/">Demo ↗</a></div></div>
+              <div class="links"><a class="demo" href="demo/">Demo</a></div></div>
           </article>
 
           <article class="card reveal" data-t="agents">
             <a class="thumb" href="https://www.mdpi.com/2076-3417/14/16/7091" target="_blank" rel="noopener"><img src="assets/research/geolocator.png" alt="GeoLocator" loading="lazy"></a>
-            <div class="body"><div class="tag">Applied Sciences 2024</div><h3>GeoLocator</h3>
+            <div class="body"><h3>GeoLocator</h3><div class="tag">Applied Sciences 2024</div>
               <p><span class="en">A location-integrated multimodal model that shows how much a photo reveals about where it was taken.</span><span class="zh">融合位置信息的多模态大模型，揭示一张照片会泄露多少地理隐私。</span></p>
               <div class="links"><a href="https://www.mdpi.com/2076-3417/14/16/7091" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Rayford-AI/GeoLocator" target="_blank" rel="noopener">Code</a></div></div>
           </article>
 
           <article class="card reveal" data-t="map">
             <a class="thumb contain" href="https://github.com/Rayford-AI/ArcGIS-SAM-TreeSegmentation" target="_blank" rel="noopener"><img src="assets/research/text-sam-tree-segmentation.png" alt="Tree segmentation with Text SAM" loading="lazy"></a>
-            <div class="body"><div class="tag">Esri Press · book chapter</div><h3>Text SAM Tree Segmentation</h3>
+            <div class="body"><h3>Text SAM Tree Segmentation</h3><div class="tag">Book chapter, Esri Press</div>
               <p><span class="en">Segment Anything in ArcGIS Online for tree canopy and urban greening analysis.</span><span class="zh">在 ArcGIS Online 中用 Segment Anything 分割树冠，分析城市绿化。</span></p>
               <div class="links"><a href="https://www.esri.com/en-us/esri-press/browse/security-first-geospatial-workflows-for-a-safe-and-equitable-world" target="_blank" rel="noopener">Book</a><a href="https://github.com/Rayford-AI/ArcGIS-SAM-TreeSegmentation" target="_blank" rel="noopener">Code</a></div></div>
           </article>
 
           <article class="card reveal" data-t="map demo">
             <a class="thumb contain" href="https://rayford295.github.io/geothermal-awareness/" target="_blank" rel="noopener"><img src="assets/projects/geothermal.webp" alt="Geothermal search interest maps" loading="lazy"><span class="badge">Live demo</span></a>
-            <div class="body"><div class="tag">DOE project · GATES</div><h3>Geothermal Awareness</h3>
-              <p><span class="en">Who searches for geothermal energy, and what people say about it, from search, news and social media, 2019 to 2026.</span><span class="zh">谁在搜索地热能、人们怎么谈论它：基于搜索、新闻与社交媒体的 2019–2026 年分析。</span></p>
-              <div class="links"><a class="demo" href="https://rayford295.github.io/geothermal-awareness/" target="_blank" rel="noopener">Demo ↗</a></div></div>
+            <div class="body"><h3>Geothermal Awareness</h3><div class="tag">DOE project, GATES</div>
+              <p><span class="en">Who searches for geothermal energy, and what people say about it, from search, news and social media, 2019 to 2026.</span><span class="zh">谁在搜索地热能、人们怎么谈论它：基于搜索、新闻与社交媒体的 2019 至 2026 年分析。</span></p>
+              <div class="links"><a class="demo" href="https://rayford295.github.io/geothermal-awareness/" target="_blank" rel="noopener">Demo</a></div></div>
           </article>
 
           <article class="card reveal" data-t="res demo">
             <a class="thumb" href="https://rayford295.github.io/rayford-knowledge-atlas/" target="_blank" rel="noopener"><img src="assets/projects/atlas.webp" alt="Knowledge atlas graph" loading="lazy"><span class="badge">Live demo</span></a>
-            <div class="body"><div class="tag">Interactive graph</div><h3>Knowledge Atlas</h3>
+            <div class="body"><h3>Knowledge Atlas</h3><div class="tag">Interactive graph</div>
               <p><span class="en">A navigable graph linking what we read to the papers, repositories and workflows it became.</span><span class="zh">一张可浏览的知识图谱，把读过的文献和由此产出的论文、仓库、工作流连在一起。</span></p>
-              <div class="links"><a class="demo" href="https://rayford295.github.io/rayford-knowledge-atlas/" target="_blank" rel="noopener">Demo ↗</a><a href="https://github.com/Rayford-AI/rayford-knowledge-atlas" target="_blank" rel="noopener">Code</a></div></div>
+              <div class="links"><a class="demo" href="https://rayford295.github.io/rayford-knowledge-atlas/" target="_blank" rel="noopener">Demo</a><a href="https://github.com/Rayford-AI/rayford-knowledge-atlas" target="_blank" rel="noopener">Code</a></div></div>
           </article>
 
           <article class="card reveal" data-t="res">
             <a class="thumb" href="https://autogeoai4sci.github.io/" target="_blank" rel="noopener"><img src="assets/projects/autogeoai.webp" alt="AutoGeoAI4Sci site: Autonomous GeoAI for Science" loading="lazy"></a>
-            <div class="body"><div class="tag">Curated list</div><h3>Awesome Autonomous GeoAI</h3>
+            <div class="body"><h3>Awesome Autonomous GeoAI</h3><div class="tag">Curated list</div>
               <p><span class="en">Papers, tools and benchmarks for autonomous GeoAI and AI for science.</span><span class="zh">自主 GeoAI 与 AI for Science 的论文、工具与基准合集。</span></p>
-              <div class="links"><a class="demo" href="https://autogeoai4sci.github.io/" target="_blank" rel="noopener">Site ↗</a><a href="https://github.com/Rayford-AI/awesome-autonomous-geoai" target="_blank" rel="noopener">Code</a></div></div>
+              <div class="links"><a class="demo" href="https://autogeoai4sci.github.io/" target="_blank" rel="noopener">Site</a><a href="https://github.com/Rayford-AI/awesome-autonomous-geoai" target="_blank" rel="noopener">Code</a></div></div>
           </article>
 
           <article class="card reveal" data-t="res">
             <a class="thumb" href="https://github.com/Rayford-AI/awesome-3dgs-geoai" target="_blank" rel="noopener"><img src="assets/projects/3dgs.webp" alt="A house, tree and debris drawn as thousands of 3D Gaussians" loading="lazy"></a>
-            <div class="body"><div class="tag">Curated list · EN / 中文</div><h3>Awesome 3DGS GeoAI</h3>
+            <div class="body"><h3>Awesome 3DGS GeoAI</h3><div class="tag">Curated list in English and Chinese</div>
               <p><span class="en">Bilingual resources on 3D Gaussian Splatting for GeoAI and disaster mapping.</span><span class="zh">3D 高斯泼溅在 GeoAI 与灾害制图中的中英双语资源。</span></p>
               <div class="links"><a href="https://github.com/Rayford-AI/awesome-3dgs-geoai" target="_blank" rel="noopener">Code</a></div></div>
           </article>
@@ -504,8 +513,7 @@
 
     <section id="publications" style="padding-top:0">
       <div class="wrap">
-        <div class="eyebrow reveal"><span class="en">Publications</span><span class="zh">论文</span></div>
-        <h2 class="reveal"><span class="en">Published, <em>with code to match.</em></span><span class="zh">已发表，<em>并配有代码。</em></span></h2>
+        <h2 class="reveal"><span class="en">Publications</span><span class="zh">论文</span></h2>
         <ol class="pubs" id="pubs">
           <li class="reveal"><span class="yr">2026</span><div><span class="au"><b class="me">Yang, Y.</b>, &amp; Zou, L. (2026).</span><span class="t">When satellite and street views disagree: Cross-view complementarity in disaster damage assessment.</span><span class="v">In <i>Proceedings of the 5th ACM SIGSPATIAL International Workshop on Searching and Mining Large Collections of Geospatial Data</i> (GeoSearch ’26, pp. 81–84). ACM.</span><a class="doi" href="https://doi.org/10.1145/3849732.3857333" target="_blank" rel="noopener">https://doi.org/10.1145/3849732.3857333</a></div><div class="links"><a href="https://rayford295.github.io/CrossViewGate/" target="_blank" rel="noopener">Demo</a><a href="https://github.com/Rayford-AI/CrossViewGate" target="_blank" rel="noopener">Code</a></div></li>
           <li class="reveal"><span class="yr">2026</span><div><span class="au"><b class="me">Yang, Y.</b>, Zou, L., &amp; Jepson, W. (2026).</span><span class="t">Satellite-to-Street: Synthesizing post-disaster views from satellite imagery via generative vision models.</span><span class="v">In <i>IGARSS 2026: IEEE International Geoscience and Remote Sensing Symposium</i> (pp. 1764–1768). IEEE.</span><a class="doi" href="https://doi.org/10.1109/IGARSS60577.2026.11730816" target="_blank" rel="noopener">https://doi.org/10.1109/IGARSS60577.2026.11730816</a></div><div class="links"><a href="https://arxiv.org/abs/2603.20697" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/Rayford-AI/Sat2Street-DisasterGen" target="_blank" rel="noopener">Code</a></div></li>
@@ -513,7 +521,7 @@
           <li class="reveal"><span class="yr">2026</span><div><span class="au"><b class="me">Yang, Y.</b>, &amp; Zou, L. (2026).</span><span class="t">Seeing hurricane damage before it happens: Multimodal GeoAI for street-level prediction and visualization.</span><span class="v"><i>arXiv</i>.</span><a class="doi" href="https://doi.org/10.48550/arXiv.2612.00626" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2612.00626</a></div><div class="links"><a href="https://arxiv.org/abs/2612.00626" target="_blank" rel="noopener">arXiv</a><a href="https://rayford295.github.io/PrepStreet/" target="_blank" rel="noopener">Demo</a><a href="https://github.com/Rayford-AI/PrepStreet" target="_blank" rel="noopener">Code</a></div></li>
           <li class="reveal"><span class="yr">2026</span><div><span class="au"><b class="me">Yang, Y.</b>, Gong, W., Zhang, K., Zou, L., Tu, Z., Li, H., Li, Z., &amp; Ye, X. (2026).</span><span class="t">RAPID: A reproducible multi-agent pipeline for interpretable disaster damage assessment from satellite and street-view imagery.</span><span class="v"><i>arXiv</i>.</span><a class="doi" href="https://doi.org/10.48550/arXiv.2606.21819" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2606.21819</a></div><div class="links"><a href="https://arxiv.org/abs/2606.21819" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/Rayford-AI/RAPID" target="_blank" rel="noopener">Code</a></div></li>
           <li class="reveal"><span class="yr">2026</span><div><span class="au"><b class="me">Yang, Y.</b>, Zou, L., Gong, W., Fu, K., Li, Z., Wang, S., Zhou, B., Cai, H., &amp; Tian, H. (2026).</span><span class="t">DamageArbiter: A multimodal arbitration framework for disaster damage assessment from street-view imagery.</span><span class="v"><i>arXiv</i>.</span><a class="doi" href="https://doi.org/10.48550/arXiv.2603.14837" target="_blank" rel="noopener">https://doi.org/10.48550/arXiv.2603.14837</a></div><div class="links"><a href="https://arxiv.org/abs/2603.14837" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/Rayford-AI/DamageArbiter" target="_blank" rel="noopener">Code</a></div></li>
-          <li class="reveal"><span class="yr">2026</span><div><span class="au"><b class="me">Yang, Y.</b>, Zou, L., Tian, H., Zhou, B., Abedin, J., Li, Z., &amp; Tu, Z. (2026).</span><span class="t">Generative AI for disaster resilience.</span><span class="v">In G. Mai, X. Huang, D. Jain, &amp; D. Lunga (Eds.), <i>Geography in the age of generative AI: Innovations in mapping, analysis &amp; geospatial applications</i>. CRC Press. Manuscript submitted for publication.</span></div><div class="links"><a href="https://rayford295.github.io/GenAI4Dresilience/" target="_blank" rel="noopener">Page</a><a href="https://github.com/Rayford-AI/GenAI4Dresilience" target="_blank" rel="noopener">Code</a></div></li>
+          <li class="reveal"><span class="yr">2026</span><div><span class="au"><b class="me">Yang, Y.</b>, Zou, L., Tian, H., Zhou, B., Abedin, J., Li, Z., &amp; Tu, Z. (2026).</span><span class="t">Generative AI for disaster resilience.</span><span class="v">In G. Mai, X. Huang, D. Jain, &amp; D. Lunga (Eds.), <i>Geography in the age of generative AI: Innovations in mapping, analysis &amp; geospatial applications</i>. CRC Press.</span></div><div class="links"><a href="https://rayford295.github.io/GenAI4Dresilience/" target="_blank" rel="noopener">Page</a><a href="https://github.com/Rayford-AI/GenAI4Dresilience" target="_blank" rel="noopener">Code</a></div></li>
           <li class="reveal"><span class="yr">2025</span><div><span class="au"><b class="me">Yang, Y.</b>, Zou, L., Zhou, B., Li, D., Lin, B., Abedin, J., &amp; Yang, M. (2025).</span><span class="t">Hyperlocal disaster damage assessment using bi-temporal street-view imagery and pre-trained vision models.</span><span class="v"><i>Computers, Environment and Urban Systems, 121</i>, 102335.</span><a class="doi" href="https://doi.org/10.1016/j.compenvurbsys.2025.102335" target="_blank" rel="noopener">https://doi.org/10.1016/j.compenvurbsys.2025.102335</a></div><div class="links"><a href="https://github.com/Rayford-AI/Bi-Temporal-StreetView" target="_blank" rel="noopener">Code</a></div></li>
           <li class="reveal"><span class="yr">2025</span><div><span class="au"><b class="me">Yang, Y.</b>, &amp; Zou, L. (2025).</span><span class="t">Perceiving multidimensional disaster damages from street-view images using visual-language models.</span><span class="v"><i>Abstracts of the ICA, 10</i>, 1–2. International Cartographic Conference 2025. <b class="award">Best Student Paper</b></span><a class="doi" href="https://doi.org/10.5194/ica-abs-10-310-2025" target="_blank" rel="noopener">https://doi.org/10.5194/ica-abs-10-310-2025</a></div><div class="links"><a href="https://github.com/Rayford-AI/DisasterVLP" target="_blank" rel="noopener">Code</a></div></li>
           <li class="reveal"><span class="yr">2025</span><div><span class="au"><b class="me">Yang, Y.</b>, &amp; Borrelli, D. (2025).</span><span class="t">Object detection and segmentation of trees using Text SAM in ArcGIS Online.</span><span class="v">In <i>Security first: Geospatial workflows for a safe and equitable world</i> (pp. 114–122). Esri Press.</span></div><div class="links"><a href="https://www.esri.com/en-us/esri-press/browse/security-first-geospatial-workflows-for-a-safe-and-equitable-world" target="_blank" rel="noopener">Book</a><a href="https://github.com/Rayford-AI/ArcGIS-SAM-TreeSegmentation" target="_blank" rel="noopener">Code</a></div></li>
@@ -524,34 +532,33 @@
 
     <section id="people" style="padding-top:0">
       <div class="wrap">
-        <div class="eyebrow reveal"><span class="en">People</span><span class="zh">成员</span></div>
-        <h2 class="reveal"><span class="en">The <em>people</em> behind the work.</span><span class="zh">做这些研究的<em>人</em>。</span></h2>
+        <h2 class="reveal"><span class="en">People</span><span class="zh">成员</span></h2>
         <div class="people">
           <a class="person reveal" href="https://www.linkedin.com/in/yifan-yang-14a898186" target="_blank" rel="noopener">
             <div class="ph"><img src="assets/team/yifan-yang.png" alt="Yifan Yang" loading="lazy"></div>
             <h3><span class="en">Yifan Yang</span><span class="zh">杨一帆</span></h3>
-            <div class="role"><span class="en">LAB LEAD<br>PH.D. CANDIDATE</span><span class="zh">实验室负责人<br>博士候选人</span></div>
+            <div class="role"><span class="en">Lab lead<br>Ph.D. Candidate</span><span class="zh">实验室负责人<br>博士候选人</span></div>
             <p><span class="en">Street-view disaster assessment, visual-language models, generative and autonomous GeoAI.</span><span class="zh">街景灾害评估、视觉语言模型、生成式与自主 GeoAI。</span></p>
           </a>
           <a class="person reveal" href="https://www.linkedin.com/in/leizou" target="_blank" rel="noopener">
             <div class="ph"><img src="assets/team/lei-zou.jpeg" alt="Lei Zou 邹雷" loading="lazy"></div>
             <h3><span class="en">Dr. Lei Zou</span><span class="zh">邹雷 博士</span></h3>
-            <div class="role"><span class="en">PH.D. COMMITTEE</span><span class="zh">博士委员会</span></div>
+            <div class="role"><span class="en">Ph.D. committee</span><span class="zh">博士委员会</span></div>
           </a>
           <a class="person reveal" href="https://www.linkedin.com/in/zhengzhongtu" target="_blank" rel="noopener">
             <div class="ph"><img src="assets/team/zhengzhong-tu.jpeg" alt="Zhengzhong Tu 涂正中" loading="lazy"></div>
             <h3><span class="en">Dr. Zhengzhong Tu</span><span class="zh">涂正中 博士</span></h3>
-            <div class="role"><span class="en">PH.D. COMMITTEE</span><span class="zh">博士委员会</span></div>
+            <div class="role"><span class="en">Ph.D. committee</span><span class="zh">博士委员会</span></div>
           </a>
           <a class="person reveal" href="https://www.linkedin.com/in/heng-cai-44b90a85" target="_blank" rel="noopener">
             <div class="ph"><img src="assets/team/heng-cai.jpeg" alt="Heng Cai 蔡恒" loading="lazy"></div>
             <h3><span class="en">Dr. Heng Cai</span><span class="zh">蔡恒 博士</span></h3>
-            <div class="role"><span class="en">PH.D. COMMITTEE</span><span class="zh">博士委员会</span></div>
+            <div class="role"><span class="en">Ph.D. committee</span><span class="zh">博士委员会</span></div>
           </a>
           <a class="person reveal" href="https://artsci.tamu.edu/geography/contact/profiles/andrew-klein.html" target="_blank" rel="noopener">
             <div class="ph"><img src="assets/team/andrew-klein.jpeg" alt="Andrew Klein" loading="lazy"></div>
             <h3><span class="en">Dr. Andrew Klein</span><span class="zh">Andrew Klein 博士</span></h3>
-            <div class="role"><span class="en">PH.D. COMMITTEE</span><span class="zh">博士委员会</span></div>
+            <div class="role"><span class="en">Ph.D. committee</span><span class="zh">博士委员会</span></div>
           </a>
         </div>
       </div>
@@ -559,15 +566,14 @@
 
     <section class="closing">
       <div class="wrap">
-        <div class="eyebrow reveal"><span class="en">Work with us</span><span class="zh">一起合作</span></div>
-        <h2 class="reveal"><span class="en">Every place, <em>ready and recoverable.</em></span><span class="zh">让每一个地方，<em>有备无患，灾后可复。</em></span></h2>
-        <p class="lede reveal" style="margin:0 auto 10px">
+        <h2 class="reveal"><span class="en">Work with us</span><span class="zh">一起合作</span></h2>
+        <p class="lede reveal" style="margin:0 0 10px">
           <span class="en">Questions, data, collaborations or a talk invitation: write to us, or open an issue on any repository.</span>
           <span class="zh">问题、数据、合作或讲座邀请，欢迎来信，也可以在任何仓库提 issue。</span>
         </p>
         <div class="cta reveal">
-          <a class="btn btn-primary" href="mailto:contact@rayford-ai.com">contact@rayford-ai.com</a>
-          <a class="btn btn-ghost" href="https://github.com/Rayford-AI" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn btn-primary" href="mailto:yyf990925@gmail.com">yyf990925@gmail.com</a>
+          <a class="btn btn-ghost" href="https://github.com/Rayford-AI" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
     </section>
@@ -663,13 +669,13 @@
     const cv = document.getElementById('map'), ctx = cv.getContext('2d');
     const US = [[-124.7,48.4],[-123,49],[-95,49],[-89.6,48],[-84.8,46.9],[-82.5,45.3],[-82.4,43],[-79,43.3],[-76.5,44.2],[-75,45],[-71.5,45],[-69.2,47.4],[-67.8,47],[-67,44.8],[-70,43.7],[-70.6,42],[-70,41.6],[-72,41],[-74,40.5],[-74,39.7],[-75.5,38.5],[-76,37],[-75.7,35.5],[-77,34.6],[-79,33.5],[-81,32],[-81.4,30.5],[-80.6,28.5],[-80,26.5],[-80.4,25.2],[-81.2,25.2],[-81.8,26.5],[-82.7,27.8],[-82.8,29.2],[-84,30],[-85.4,29.7],[-86.5,30.4],[-88.5,30.3],[-89.6,30.1],[-89.4,29],[-90.5,29.1],[-92,29.6],[-93.8,29.7],[-94.8,29.3],[-97.2,27.6],[-97.4,25.9],[-99.2,26.6],[-100.3,28.2],[-101.4,29.8],[-103,29],[-104.5,29.7],[-106.5,31.8],[-108.2,31.3],[-111,31.3],[-114.8,32.5],[-117.1,32.5],[-118.5,34],[-120.6,34.6],[-121.9,36.6],[-122.5,37.8],[-123.8,39.8],[-124.2,41.9],[-124.5,43],[-124,46.2]];
     const EVENTS = [
-      { ll: [-82.75, 27.77], name: 'HURRICANE MILTON 2024' },
-      { ll: [-81.87, 26.64], name: 'HURRICANE IAN 2022' },
-      { ll: [-83.6, 29.9], name: 'HURRICANE HELENE 2024' },
-      { ll: [-94.8, 29.3], name: 'GALVESTON DRONE SURVEY' },
-      { ll: [-118.13, 34.19], name: 'EATON FIRE 2025' },
-      { ll: [-88.24, 40.11], name: 'ILLINOIS VGI AUDIT' },
-      { ll: [-104.8, 38.83], name: 'COLORADO SPRINGS VGI' },
+      { ll: [-82.75, 27.77], name: 'Hurricane Milton 2024' },
+      { ll: [-81.87, 26.64], name: 'Hurricane Ian 2022' },
+      { ll: [-83.6, 29.9], name: 'Hurricane Helene 2024' },
+      { ll: [-94.8, 29.3], name: 'Galveston drone survey' },
+      { ll: [-118.13, 34.19], name: 'Eaton Fire 2025' },
+      { ll: [-88.24, 40.11], name: 'Illinois VGI audit' },
+      { ll: [-104.8, 38.83], name: 'Colorado Springs VGI' },
     ];
     const TRACK = [[-91.5, 21.8], [-89.6, 22.6], [-87.4, 23.6], [-85.2, 25.2], [-83.6, 26.5], [-82.6, 27.3], [-81.2, 28.0], [-79.5, 28.6], [-77.5, 29.2]];
     let W, H, dots = [], proj, raf;
@@ -697,7 +703,7 @@
       for (let y = 0; y < H; y += g) for (let x = 0; x < W; x += g) if (inside(x, y, usP)) dots.push([x, y, Math.random()]);
     }
     let ev = 0, evT = 0;
-    const hudE = document.getElementById('hud-event'), hudC = document.getElementById('hud-coord');
+    const hudC = document.getElementById('hud-coord');
     function frame(t) {
       ctx.clearRect(0, 0, W, H);
       const sx = ((t / 5200) % 1) * W * 1.3 - W * 0.15;
@@ -731,7 +737,6 @@
       if (t - evT > 2600) {
         ev = (ev + 1) % EVENTS.length; evT = t;
         const e = EVENTS[ev];
-        hudE.textContent = e.name;
         hudC.textContent = `${e.ll[1].toFixed(2)}°N ${Math.abs(e.ll[0]).toFixed(2)}°W`;
       }
       const ph = (t - evT) / 2600;
@@ -745,7 +750,7 @@
             ctx.strokeStyle = `rgba(154,31,31,${0.7 * (1 - p)})`; ctx.lineWidth = 1.2;
             ctx.beginPath(); ctx.arc(x, y, 4 + p * 30, 0, 7); ctx.stroke();
           }
-          ctx.font = '500 10px "Geist Mono", monospace'; ctx.fillStyle = 'rgba(22,20,18,.85)';
+          ctx.font = '500 12px "Geist", system-ui, sans-serif'; ctx.fillStyle = 'rgba(22,20,18,.85)';
           const tw = ctx.measureText(e.name).width, lx = x + 12 + tw > W - 8 ? x - 12 - tw : x + 12;
           ctx.fillText(e.name, lx, y - 10);
         }
