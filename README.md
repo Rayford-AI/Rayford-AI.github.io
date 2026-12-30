@@ -1,7 +1,7 @@
 # Rayford AI Lab Website
 
 Source of [rayford-ai.com](https://rayford-ai.com), the project showcase of
-Rayford AI Lab: AI research for disaster resilience, with live demos, papers
+Rayford AI Lab: AI for Science and disaster resilience, with live demos, papers
 and code.
 
 The site is a single static page (`index.html`, bilingual EN / 中文) served by
