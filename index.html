@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rayford AI Lab</title>
-  <meta name="description" content="Rayford AI Lab builds geospatial AI for disaster resilience: satellite, street-view and drone imagery read by models that show their evidence. Live demos, papers and code.">
+  <title>Rayford AI Lab: AI for Disaster Resilience</title>
+  <meta name="description" content="Rayford AI Lab is an AI research lab. We build vision-language models, generative AI and AI agents that read satellite, street-view and drone imagery for disaster resilience. Live demos, papers and code.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rayford-ai.com">
-  <meta property="og:title" content="Rayford AI Lab">
-  <meta property="og:description" content="Geospatial AI for disaster resilience. Live demos, papers and open code.">
-  <meta property="og:image" content="https://rayford-ai.com/assets/brand/og-image.png">
+  <meta property="og:title" content="Rayford AI Lab: AI for Disaster Resilience">
+  <meta property="og:description" content="Vision-language models, generative AI and AI agents that see disasters from every view. Live demos, papers and open code.">
+  <meta property="og:image" content="https://rayford-ai.com/assets/brand/og-image-ai.png">
   <meta name="theme-color" content="#fcfbf8">
   <link rel="canonical" href="https://rayford-ai.com">
   <link rel="icon" href="assets/brand/lab-mark.png" type="image/png">
@@ -117,7 +117,7 @@
                   linear-gradient(to bottom, transparent 75%, var(--bg));
     }
     .hero .wrap { z-index: 2; }
-    .hero h1 { font-size: clamp(2.9rem, 8vw, 6.8rem); line-height: .98; margin: 0 0 28px; max-width: 900px; letter-spacing: -.03em; }
+    .hero h1 { font-size: clamp(2.9rem, 7.4vw, 6.5rem); line-height: .98; margin: 0 0 28px; max-width: 1060px; letter-spacing: -.03em; }
     html.zh .hero h1 { line-height: 1.15; letter-spacing: 0; }
     .hero .lede { font-size: clamp(1.05rem, 1.5vw, 1.22rem); max-width: 580px; }
     .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
@@ -146,6 +146,22 @@
     .venues li { font-family: var(--display); font-size: 1rem; color: var(--muted); white-space: nowrap; }
     @media (max-width: 820px) { .venues ul { justify-content: flex-start; gap: 6px 20px; } }
     .venues + section { border-top: 0; }
+
+    /* kinds of AI */
+    .ai { padding: clamp(64px, 8vw, 104px) 0; }
+    .ai-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 32px; margin-top: 36px; }
+    .ai-kind { border-top: 1px solid var(--text); padding-top: 18px; display: flex; flex-direction: column; }
+    .ai-kind h3 { font-size: 1.5rem; line-height: 1.15; margin-bottom: 10px; }
+    .ai-kind p { color: var(--muted); font-size: .95rem; margin-bottom: 18px; }
+    .ai-kind ul { list-style: none; }
+    @media (min-width: 1001px) { .ai-kind p { min-height: 4.8em; } }
+    .ai-kind li { border-top: 1px solid var(--line); }
+    .ai-kind li a { display: block; padding: 10px 0; font-size: .92rem; font-weight: 500; transition: color .2s; }
+    .ai-kind li a:hover { color: var(--accent); }
+    .card { scroll-margin-top: 24px; }
+    @media (max-width: 1000px) { .ai-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .ai-grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 820px) { .hero h1 br { display: none; } }
 
     /* featured */
     .feature { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
@@ -266,6 +282,7 @@
       <span><b>Rayford AI</b> <i>Lab</i></span>
     </a>
     <nav class="nav-links" aria-label="Sections">
+      <a href="#ai">AI</a>
       <a href="#featured"><span class="en">Demos</span><span class="zh">演示</span></a>
       <a href="#projects"><span class="en">Projects</span><span class="zh">项目</span></a>
       <a href="#publications"><span class="en">Publications</span><span class="zh">论文</span></a>
@@ -280,12 +297,12 @@
       <canvas id="map" aria-hidden="true"></canvas>
       <div class="wrap">
         <h1 class="reveal">
-          <span class="en">Seeing disasters<br>from every view.</span>
-          <span class="zh">从每一个视角<br>看见灾害。</span>
+          <span class="en">AI that sees disasters <br>from every view.</span>
+          <span class="zh">让 AI 从每一个视角<br>看见灾害。</span>
         </h1>
         <p class="lede reveal">
-          <span class="en">We build geospatial AI that reads satellite, street-view and drone imagery, explains what it sees, and shows the evidence behind every number. Every project here comes with a live demo, a paper, or open code.</span>
-          <span class="zh">我们研究能读懂卫星、街景与无人机影像的地理空间 AI：说清它看到了什么，并给出每一个数字背后的证据。这里的每个项目都附有在线演示、论文或开源代码。</span>
+          <span class="en">We are an AI research lab. Our vision-language models, generative AI and AI agents read satellite, street-view and drone imagery, explain what they see, and show the evidence behind every number.</span>
+          <span class="zh">我们是一个 AI 研究实验室。我们的视觉语言模型、生成式 AI 和 AI 智能体能读懂卫星、街景与无人机影像，说清看到了什么，并给出每一个数字背后的证据。</span>
         </p>
         <div class="cta reveal">
           <a class="btn btn-primary" href="#projects"><span class="en">Explore projects</span><span class="zh">浏览项目</span></a>
@@ -314,6 +331,34 @@
         <li>Esri Press</li>
       </ul>
     </div>
+
+    <section class="ai" id="ai">
+      <div class="wrap">
+        <h2 class="reveal"><span class="en">The AI we build</span><span class="zh">我们研究的 AI</span></h2>
+        <div class="ai-grid">
+          <div class="ai-kind reveal">
+            <h3><span class="en">Vision-language models</span><span class="zh">视觉语言模型</span></h3>
+            <p><span class="en">Read a street scene and describe the damage in words people can check.</span><span class="zh">读懂一张街景，用人能核对的文字说出损毁情况。</span></p>
+            <ul><li><a href="#p-disastervlp">DisasterVLP</a></li><li><a href="#p-damagearbiter">DamageArbiter</a></li><li><a href="#p-geolocator">GeoLocator</a></li></ul>
+          </div>
+          <div class="ai-kind reveal">
+            <h3><span class="en">Generative AI</span><span class="zh">生成式 AI</span></h3>
+            <p><span class="en">Generate the post-storm street from a forecast or a satellite image.</span><span class="zh">根据预报或卫星影像，生成风暴过后的街景。</span></p>
+            <ul><li><a href="#p-prepstreet">PrepStreet</a></li><li><a href="#p-sat2street-disastergen">Sat2Street-DisasterGen</a></li><li><a href="#p-genai4dresilience">GenAI4Dresilience</a></li></ul>
+          </div>
+          <div class="ai-kind reveal">
+            <h3><span class="en">AI agents</span><span class="zh">AI 智能体</span></h3>
+            <p><span class="en">Plan the analysis, run the tools, and cite the source of each number.</span><span class="zh">规划分析步骤、调用工具，并为每个数字注明来源。</span></p>
+            <ul><li><a href="#p-ray-resilience">Ray Resilience</a></li><li><a href="#p-rapid">RAPID</a></li></ul>
+          </div>
+          <div class="ai-kind reveal">
+            <h3><span class="en">Vision foundation models</span><span class="zh">视觉基础模型</span></h3>
+            <p><span class="en">Put large pre-trained vision models to work on street-view and aerial images.</span><span class="zh">把大规模预训练视觉模型用到街景与航空影像上。</span></p>
+            <ul><li><a href="#p-bi-temporal-streetview">Bi-Temporal StreetView</a></li><li><a href="#p-text-sam-tree-segmentation">Text SAM Tree Segmentation</a></li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section id="featured">
       <div class="wrap feature">
@@ -367,15 +412,15 @@
         <div class="filters reveal" role="group" aria-label="Filter projects">
           <button class="chip on" data-f="all" aria-pressed="true"><span class="en">All</span><span class="zh">全部</span></button>
           <button class="chip" data-f="demo" aria-pressed="false"><span class="en">Live demos</span><span class="zh">在线演示</span></button>
-          <button class="chip" data-f="assess" aria-pressed="false"><span class="en">Damage assessment</span><span class="zh">损毁评估</span></button>
           <button class="chip" data-f="gen" aria-pressed="false"><span class="en">Generative AI</span><span class="zh">生成式 AI</span></button>
           <button class="chip" data-f="agents" aria-pressed="false"><span class="en">Agents &amp; LMMs</span><span class="zh">智能体与多模态大模型</span></button>
+          <button class="chip" data-f="assess" aria-pressed="false"><span class="en">Damage assessment</span><span class="zh">损毁评估</span></button>
           <button class="chip" data-f="map" aria-pressed="false"><span class="en">Mapping &amp; HPC</span><span class="zh">制图与高性能计算</span></button>
           <button class="chip" data-f="res" aria-pressed="false"><span class="en">Resources</span><span class="zh">资源</span></button>
         </div>
 
         <div class="grid" id="grid">
-          <article class="card reveal" data-t="agents demo">
+          <article id="p-ray-resilience" class="card reveal" data-t="agents demo">
             <a class="thumb" href="https://rayford295.github.io/ray-resilience/" target="_blank" rel="noopener"><img src="assets/projects/ray-resilience.webp" alt="RAY web app" loading="lazy"><span class="badge">Live demo</span></a>
             <div class="body"><h3>Ray Resilience</h3><div class="tag">Ongoing</div>
               <p><span class="en">An accountable GeoAI agent for place-based disaster intelligence, as a WebGIS and phone app.</span><span class="zh">可问责的 GeoAI 智能体，提供面向具体地点的灾害情报，网页与手机端皆可用。</span></p>
@@ -389,49 +434,49 @@
               <div class="links"><a class="demo" href="https://rayford295.github.io/CrossViewGate/" target="_blank" rel="noopener">Demo</a><a href="https://dl.acm.org/doi/10.1145/3849732.3857333" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Rayford-AI/CrossViewGate" target="_blank" rel="noopener">Code</a></div></div>
           </article>
 
-          <article class="card reveal" data-t="assess gen demo">
+          <article id="p-prepstreet" class="card reveal" data-t="assess gen demo">
             <a class="thumb" href="https://rayford295.github.io/PrepStreet/" target="_blank" rel="noopener"><img src="assets/projects/prepstreet.webp" alt="PrepStreet generated street views" loading="lazy"><span class="badge">Live demo</span></a>
             <div class="body"><h3>PrepStreet</h3><div class="tag">arXiv 2026</div>
               <p><span class="en">Seeing hurricane damage before it happens: predict street-level severity from forecasts, then generate the post-storm street.</span><span class="zh">在飓风来临前看见损毁：根据预报预测街道级损毁程度，并生成风暴过后的街景。</span></p>
               <div class="links"><a class="demo" href="https://rayford295.github.io/PrepStreet/" target="_blank" rel="noopener">Demo</a><a href="https://arxiv.org/abs/2612.00626" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Rayford-AI/PrepStreet" target="_blank" rel="noopener">Code</a></div></div>
           </article>
 
-          <article class="card reveal" data-t="gen">
+          <article id="p-sat2street-disastergen" class="card reveal" data-t="gen">
             <a class="thumb" href="https://arxiv.org/abs/2603.20697" target="_blank" rel="noopener"><img src="assets/research/satellite-to-street.png" alt="Satellite-to-street generation" loading="lazy"></a>
             <div class="body"><h3>Sat2Street-DisasterGen</h3><div class="tag">IGARSS 2026</div>
               <p><span class="en">Synthesizes post-disaster street views from satellite imagery, checked by people in a human evaluation study.</span><span class="zh">从卫星影像合成灾后街景，并通过人工评测检验真实感。</span></p>
               <div class="links"><a href="https://arxiv.org/abs/2603.20697" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Rayford-AI/Sat2Street-DisasterGen" target="_blank" rel="noopener">Code</a></div></div>
           </article>
 
-          <article class="card reveal" data-t="agents assess">
+          <article id="p-rapid" class="card reveal" data-t="agents assess">
             <a class="thumb" href="https://arxiv.org/abs/2606.21819" target="_blank" rel="noopener"><img src="assets/projects/rapid.webp" alt="RAPID multi-agent output" loading="lazy"></a>
             <div class="body"><h3>RAPID</h3><div class="tag">arXiv 2026</div>
               <p><span class="en">A reproducible multi-agent pipeline that explains damage calls from satellite and street-view imagery.</span><span class="zh">可复现的多智能体流程，结合卫星与街景影像给出可解释的损毁判断。</span></p>
               <div class="links"><a href="https://arxiv.org/abs/2606.21819" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Rayford-AI/RAPID" target="_blank" rel="noopener">Code</a></div></div>
           </article>
 
-          <article class="card reveal" data-t="assess">
+          <article id="p-damagearbiter" class="card reveal" data-t="assess">
             <a class="thumb" href="https://arxiv.org/abs/2603.14837" target="_blank" rel="noopener"><img src="assets/research/damagearbiter.png" alt="DamageArbiter framework" loading="lazy"></a>
             <div class="body"><h3>DamageArbiter</h3><div class="tag">arXiv 2026</div>
               <p><span class="en">Multimodal arbitration between models for disaster damage assessment from street-view imagery.</span><span class="zh">多模态仲裁框架，在多个模型之间裁决街景中的灾害损毁。</span></p>
               <div class="links"><a href="https://arxiv.org/abs/2603.14837" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Rayford-AI/DamageArbiter" target="_blank" rel="noopener">Code</a></div></div>
           </article>
 
-          <article class="card reveal" data-t="assess">
+          <article id="p-bi-temporal-streetview" class="card reveal" data-t="assess">
             <a class="thumb" href="https://doi.org/10.1016/j.compenvurbsys.2025.102335" target="_blank" rel="noopener"><img src="assets/research/bi-temporal-streetview.png" alt="Bi-temporal street view" loading="lazy"></a>
             <div class="body"><h3>Bi-Temporal StreetView</h3><div class="tag">CEUS 2025</div>
               <p><span class="en">Hyperlocal damage assessment from street views taken before and after a disaster.</span><span class="zh">利用灾前灾后两期街景进行超本地化损毁评估。</span></p>
               <div class="links"><a href="https://doi.org/10.1016/j.compenvurbsys.2025.102335" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Rayford-AI/Bi-Temporal-StreetView" target="_blank" rel="noopener">Code</a></div></div>
           </article>
 
-          <article class="card reveal" data-t="assess agents">
+          <article id="p-disastervlp" class="card reveal" data-t="assess agents">
             <a class="thumb" href="https://doi.org/10.5194/ica-abs-10-310-2025" target="_blank" rel="noopener"><img src="assets/research/disastervlp.png" alt="DisasterVLP" loading="lazy"><span class="badge award">Best Student Paper</span></a>
             <div class="body"><h3>DisasterVLP</h3><div class="tag">ICC 2025</div>
               <p><span class="en">Visual-language models that read several kinds of damage from a single street scene.</span><span class="zh">用视觉语言模型从一张街景中读出多种维度的损毁。</span></p>
               <div class="links"><a href="https://doi.org/10.5194/ica-abs-10-310-2025" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Rayford-AI/DisasterVLP" target="_blank" rel="noopener">Code</a></div></div>
           </article>
 
-          <article class="card reveal" data-t="gen demo">
+          <article id="p-genai4dresilience" class="card reveal" data-t="gen demo">
             <a class="thumb contain" href="https://rayford295.github.io/GenAI4Dresilience/" target="_blank" rel="noopener"><img src="assets/projects/genai4d.webp" alt="GenAI for disaster resilience framework" loading="lazy"><span class="badge">Live demo</span></a>
             <div class="body"><h3>GenAI4Dresilience</h3><div class="tag">Book chapter, CRC Press</div>
               <p><span class="en">A lifecycle framework for generative AI in disaster resilience, with a Hurricane Ian and Milton case study.</span><span class="zh">生成式 AI 用于灾害韧性的全周期框架，附飓风伊恩与米尔顿案例。</span></p>
@@ -459,14 +504,14 @@
               <div class="links"><a class="demo" href="demo/">Demo</a></div></div>
           </article>
 
-          <article class="card reveal" data-t="agents">
+          <article id="p-geolocator" class="card reveal" data-t="agents">
             <a class="thumb" href="https://www.mdpi.com/2076-3417/14/16/7091" target="_blank" rel="noopener"><img src="assets/research/geolocator.png" alt="GeoLocator" loading="lazy"></a>
             <div class="body"><h3>GeoLocator</h3><div class="tag">Applied Sciences 2024</div>
               <p><span class="en">A location-integrated multimodal model that shows how much a photo reveals about where it was taken.</span><span class="zh">融合位置信息的多模态大模型，揭示一张照片会泄露多少地理隐私。</span></p>
               <div class="links"><a href="https://www.mdpi.com/2076-3417/14/16/7091" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Rayford-AI/GeoLocator" target="_blank" rel="noopener">Code</a></div></div>
           </article>
 
-          <article class="card reveal" data-t="map">
+          <article id="p-text-sam-tree-segmentation" class="card reveal" data-t="map">
             <a class="thumb contain" href="https://github.com/Rayford-AI/ArcGIS-SAM-TreeSegmentation" target="_blank" rel="noopener"><img src="assets/research/text-sam-tree-segmentation.png" alt="Tree segmentation with Text SAM" loading="lazy"></a>
             <div class="body"><h3>Text SAM Tree Segmentation</h3><div class="tag">Book chapter, Esri Press</div>
               <p><span class="en">Segment Anything in ArcGIS Online for tree canopy and urban greening analysis.</span><span class="zh">在 ArcGIS Online 中用 Segment Anything 分割树冠，分析城市绿化。</span></p>
@@ -642,6 +687,9 @@
         c.classList.add('in');
       });
     }));
+
+    // links from the AI section: show every card first, so the target is never filtered out
+    document.querySelectorAll('.ai-kind a').forEach(a => a.addEventListener('click', () => chips[0].click()));
 
     // before / after slider
     const ba = document.getElementById('ba');
